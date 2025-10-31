@@ -1,0 +1,72 @@
+server:
+    port: 8888
+
+spring:
+    application:
+        name: demo
+    datasource:
+        url: jdbc:postgresql://postgres:5432/postgres
+        username: postgres
+        password: postgres
+        driver-class-name: org.postgresql.Driver
+    jpa:
+        database-platform: org.hibernate.dialect.PostgreSQLDialect
+        hibernate:
+            ddl-auto: update
+        show-sql: true
+    data:
+        mongodb:
+            uri: mongodb://mongodb:mongodb@mongodb:27017/mongodb?authSource=admin
+        redis:
+            url: redis://redis:6379
+    elasticsearch:
+        uris: http://elasticsearch:9200
+        username: elastic
+        password: elasticsearch
+
+    security:
+        oauth2:
+            resourceserver:
+                jwt:
+                    issuer-uri: http://keycloak:8080/realms/monolith-spring-boot-app
+            client:
+                provider:
+                    keycloak:
+                        issuer-uri: http://keycloak:8080/realms/monolith-spring-boot-app
+                        user-name-attribute: preferred_username
+                    google:
+                        authorization-uri: https://accounts.google.com/o/oauth2/auth
+                        token-uri: https://oauth2.googleapis.com/token
+                        user-info-uri: https://www.googleapis.com/oauth2/v3/userinfo
+                        user-name-attribute: name
+                registration:
+                    keycloak:
+                        client-id: springsecurity
+                        client-secret: c4M0UlFaTYJdsjE8jrzGfDj1ylwCI4XY
+                        scope: openid
+                        client-name: Keycloak
+                    google:
+                        client-id: 767241271240-h5i7hdc0nsiubpesmb0rpbnjg6rhh10b.apps.googleusercontent.com
+                        client-secret: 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
+                        scope: openid, profile, email
+                        redirect-uri: http://localhost:8888/login/oauth2/code/google
+                        authorization-grant-type: authorization_code
+                        client-name: Google
+
+minio:
+    endpoint: http://minio:9000
+
+management:
+    endpoints:
+        web:
+            exposure:
+                include: health, info, prometheus
+    endpoint:
+        prometheus:
+            access: unrestricted
+
+springdoc:
+    api-docs:
+        path: /v3/api-docs
+    swagger-ui:
+        path: /swagger-ui.html
