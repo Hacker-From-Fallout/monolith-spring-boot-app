@@ -34,10 +34,14 @@ public class SecurityConfig {
         );
 
         return http
-                .authorizeHttpRequests(c -> c.requestMatchers("/error").permitAll()
-                        .requestMatchers("/testSecurity").authenticated()
-                        .requestMatchers("/admin").hasRole("ADMIN")
-                        .anyRequest().authenticated())
+                .csrf(csrf -> csrf.disable())
+                .authorizeHttpRequests(c -> c
+                                .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()
+                                .requestMatchers("/error").permitAll()
+                                .requestMatchers("/profile").authenticated()
+                                .requestMatchers("/admin").hasRole("ADMIN")
+                                .anyRequest().permitAll()
+                )
                 .build();
     }
 
